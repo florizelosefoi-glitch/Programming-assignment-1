@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.18">
+  <attributes>
+    <attribute name="name" value="Community Waste Collection and Reporting System"/>
+    <attribute name="authors" value="[Student Name]"/>
+    <attribute name="about" value="PROG101 logical design prototype for community waste reporting and collection information."/>
+    <attribute name="saved" value="2026-11-27 13:00:00"/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+      <declare name="choice" type="Integer" array="False" size=""/>
+      <declare name="continueUsing" type="Boolean" array="False" size=""/>
+      <declare name="location" type="String" array="False" size=""/>
+      <declare name="wasteType" type="String" array="False" size=""/>
+      <declare name="description" type="String" array="False" size=""/>
+      <declare name="area" type="String" array="False" size=""/>
+      <declare name="requestedDate" type="String" array="False" size=""/>
+      <declare name="householdName" type="String" array="False" size=""/>
+      <declare name="contact" type="String" array="False" size=""/>
+      <declare name="isComplete" type="Boolean" array="False" size=""/>
+      <assign variable="continueUsing" expression="True"/>
+      <while expression="continueUsing">
+        <output expression="&quot;COMMUNITY WASTE COLLECTION AND REPORTING SYSTEM&quot;" newline="True"/>
+        <output expression="&quot;1. Submit a waste report&quot;" newline="True"/>
+        <output expression="&quot;2. Check collection schedule&quot;" newline="True"/>
+        <output expression="&quot;3. Register or update household&quot;" newline="True"/>
+        <output expression="&quot;4. Exit&quot;" newline="True"/>
+        <output expression="&quot;Enter your choice (1-4):&quot;" newline="False"/>
+        <input variable="choice"/>
+        <if expression="choice = 1">
+          <then>
+            <assign variable="isComplete" expression="False"/>
+            <while expression="not isComplete">
+              <output expression="&quot;Enter the location/area of the waste:&quot;" newline="True"/>
+              <input variable="location"/>
+              <output expression="&quot;Enter waste type (household, market, plastic, bulky, etc.):&quot;" newline="True"/>
+              <input variable="wasteType"/>
+              <output expression="&quot;Describe the waste problem:&quot;" newline="True"/>
+              <input variable="description"/>
+              <assign variable="isComplete" expression="location &lt;&gt; &quot;&quot; and wasteType &lt;&gt; &quot;&quot; and description &lt;&gt; &quot;&quot;"/>
+              <if expression="not isComplete">
+                <then>
+                  <output expression="&quot;Required fields cannot be blank. Please try again.&quot;" newline="True"/>
+                </then>
+                <else/>
+              </if>
+            </while>
+            <output expression="&quot;Waste report submitted successfully.&quot;" newline="True"/>
+            <output expression="&quot;Sample reference: WASTE-001&quot;" newline="True"/>
+            <output expression="&quot;Note: This prototype does not save or transmit the report.&quot;" newline="True"/>
+          </then>
+          <else>
+            <if expression="choice = 2">
+              <then>
+                <output expression="&quot;Enter your community/area:&quot;" newline="True"/>
+                <input variable="area"/>
+                <output expression="&quot;Enter the date you want to check (for example, 2026-12-01):&quot;" newline="True"/>
+                <input variable="requestedDate"/>
+                <output expression="&quot;Schedule lookup completed for the supplied area and date.&quot;" newline="True"/>
+                <output expression="&quot;Demo result: Contact your local sanitation provider to confirm the actual collection time.&quot;" newline="True"/>
+              </then>
+              <else>
+                <if expression="choice = 3">
+                  <then>
+                    <output expression="&quot;Enter household name:&quot;" newline="True"/>
+                    <input variable="householdName"/>
+                    <output expression="&quot;Enter community/area:&quot;" newline="True"/>
+                    <input variable="area"/>
+                    <output expression="&quot;Enter contact detail (optional):&quot;" newline="True"/>
+                    <input variable="contact"/>
+                    <if expression="householdName &lt;&gt; &quot;&quot; and area &lt;&gt; &quot;&quot;">
+                      <then>
+                        <output expression="&quot;Household details accepted in this demonstration.&quot;" newline="True"/>
+                        <output expression="&quot;Note: Details are not stored permanently.&quot;" newline="True"/>
+                      </then>
+                      <else>
+                        <output expression="&quot;Household name and area are required. Please try again.&quot;" newline="True"/>
+                      </else>
+                    </if>
+                  </then>
+                  <else>
+                    <if expression="choice = 4">
+                      <then>
+                        <output expression="&quot;Thank you for using the Community Waste Collection and Reporting System. Goodbye.&quot;" newline="True"/>
+                        <assign variable="continueUsing" expression="False"/>
+                      </then>
+                      <else>
+                        <output expression="&quot;Invalid choice. Please select a number from 1 to 4.&quot;" newline="True"/>
+                      </else>
+                    </if>
+                  </else>
+                </if>
+              </else>
+            </if>
+          </else>
+        </if>
+      </while>
+    </body>
+  </function>
+</flowgorithm>
